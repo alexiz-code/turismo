@@ -1,0 +1,101 @@
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+     ═══════════════════════════════════════════════ -->
+<nav class="navbar">
+    <div class="navbar-brand">
+        <div class="brand-icon">✈</div>
+        <div>
+            <div class="brand-name">TURISMO G7 TRAVEL</div>
+            <div class="brand-sub">R&amp;H S.A.C — AYACUCHO, PERÚ</div>
+        </div>
+    </div>
+
+    <ul class="navbar-links">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#paquetes">Paquetes</a></li>
+        <li><a href="#destinos">Destinos</a></li>
+        <li><a href="#nosotros">Quiénes Somos</a></li>
+        <li><a href="#contacto">Contáctanos</a></li>
+    </ul>
+
+    <a routerLink="/admin/dashboard" class="btn btn-gold">🏠 INICIAR SESIÓN</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-stars"></div>
+
+    <div class="hero-mountains">
+        <div class="mountain m1"></div>
+        <div class="mountain m2"></div>
+        <div class="mountain m3"></div>
+        <div class="mountain m4"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-badge">✦ AYACUCHO, PERÚ ✦</div>
+
+        <h1 class="hero-title">
+            Descubre la <em>Magia</em><br>de Ayacucho
+        </h1>
+
+        <p class="hero-subtitle">Historia, cultura y naturaleza en cada destino</p>
+
+        <p class="hero-desc">
+            Somos TURISMO G7 TRAVEL R&amp;H S.A.C, tu mejor opción para explorar los tesoros
+            culturales, históricos y naturales de Ayacucho y sus alrededores con seguridad y confort.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#paquetes" class="btn btn-gold">VER PAQUETES</a>
+            <a href="#contacto" class="btn btn-outline">Contáctanos</a>
+        </div>
+    </div>
+
+    <div class="hero-scroll">SCROLL ↓</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PAQUETES
+     ═══════════════════════════════════════════════ -->
+<section class="section" id="paquetes">
+    <div class="section-header">
+        <h2>Nuestros <em>Paquetes</em></h2>
+        <p>Explora los mejores destinos de Ayacucho con nosotros</p>
+    </div>
+
+    <div class="packages-grid">
+        @for (p of paquetes; track p.nombre) {
+        <div class="pkg-card">
+            <div class="pkg-icon">{{ p.icon }}</div>
+            <h3 class="pkg-name">{{ p.nombre }}</h3>
+            <p class="pkg-route">{{ p.ruta }}</p>
+            <div class="pkg-price">
+                S/ {{ p.precio }}.00 <span>/ persona</span>
+            </div>
+            <ul class="pkg-features">
+                @for (f of p.features; track f) {
+                <li>✓ {{ f }}</li>
+                }
+            </ul>
+            <a routerLink="/admin/reservas" class="btn btn-gold btn-sm pkg-btn">RESERVAR</a>
+        </div>
+        }
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="footer-brand">
+        <div class="brand-icon">✈</div>
+        <div>
+            <div class="brand-name">TURISMO G7 TRAVEL</div>
+            <div class="brand-sub">R&amp;H S.A.C — Ayacucho, Perú</div>
+        </div>
+    </div>
+    <p class="footer-copy">© 2026 Turismo G7 Travel R&amp;H S.A.C. Todos los derechos reservados.</p>
+</footer>

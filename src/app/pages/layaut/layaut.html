@@ -1,0 +1,60 @@
+<div class="layout">
+
+    <!-- ═══════════════ SIDEBAR ═══════════════ -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">✈</div>
+            <div class="logo-text">
+                <span class="brand-name">TURISMO G7 TRAVEL</span>
+                <span class="brand-sub">R&amp;H S.A.C</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="sidebar-nav">
+            <span class="nav-label">PRINCIPAL</span>
+            <a routerLink="dashboard" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📊</span> Dashboard
+            </a>
+
+            <span class="nav-label">GESTIÓN</span>
+            <a routerLink="reservas" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">🎟️</span> Reservas &amp; Asientos
+            </a>
+            <a routerLink="pagos" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">💳</span> Pagos
+            </a>
+            <a routerLink="paquetes" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📖</span> Paquetes Turísticos
+            </a>
+            <a routerLink="historial" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">📋</span> Historial de Ventas
+            </a>
+
+            <span class="nav-label">DESTINOS</span>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🏛️</span> Ayacucho Turístico
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">👤</div>
+                <div class="user-info">
+                    <span class="user-name">Administrador</span>
+                    <span class="user-role">G7 Travel R&amp;H</span>
+                </div>
+            </div>
+            <a routerLink="/home" class="btn-logout">⬅ Cerrar Sesión</a>
+        </div>
+
+    </aside>
+
+    <!-- ═══════════════ CONTENIDO ═══════════════ -->
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+
+</div>

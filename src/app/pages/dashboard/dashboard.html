@@ -1,0 +1,73 @@
+<!-- Page header -->
+<div class="page-header page-header-row">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Resumen general del sistema</p>
+    </div>
+    <div class="location-badge">✈ Ayacucho, Perú</div>
+</div>
+
+<!-- Stat cards -->
+<div class="stats-grid">
+    @for (s of stats; track s.label) {
+    <div class="stat-card">
+        <div class="stat-icon">{{ s.icon }}</div>
+        <div class="stat-label">{{ s.label }}</div>
+        <div class="stat-value">{{ s.value }}</div>
+        <div class="stat-sub">{{ s.sub }}</div>
+    </div>
+    }
+</div>
+
+<!-- Tables row -->
+<div class="tables-row">
+
+    <!-- Próximas Salidas -->
+    <div class="card table-card">
+        <h3 class="section-title">🎫 Próximas Salidas</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>DESTINO</th>
+                    <th>FECHA</th>
+                    <th>ASIENTOS</th>
+                    <th>ESTADO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (s of salidas; track s.destino) {
+                <tr>
+                    <td>{{ s.destino }}</td>
+                    <td>{{ s.fecha }}</td>
+                    <td>{{ s.asientos }}</td>
+                    <td><span class="badge" [ngClass]="s.estadoClass">{{ s.estado }}</span></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Últimas Reservas -->
+    <div class="card table-card">
+        <h3 class="section-title">📦 Últimas Reservas</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>PASAJERO</th>
+                    <th>PAQUETE</th>
+                    <th>ASIENTO</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (r of reservas; track r.pasajero) {
+                <tr>
+                    <td>{{ r.pasajero }}</td>
+                    <td>{{ r.paquete }}</td>
+                    <td class="asiento-cell">{{ r.asiento }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
